@@ -1,0 +1,16 @@
+name = "jsp_lean_proofs"
+version = "0.1.0"
+defaultTargets = ["JSPProofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "JSPProofs"
