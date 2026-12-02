@@ -5,3 +5,6 @@ import JSPProofs.JSP001000
 import JSPProofs.JSP000751
 import JSPProofs.JSP000769
 import JSPProofs.JSP000851
+import JSPProofs.JSP000857
+import JSPProofs.JSP000437
+import JSPProofs.JSP000671
