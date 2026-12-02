@@ -1,13 +1,13 @@
 # Clean-Room Lean 4 Formalizations for The Justin Sun Prize
 
-Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **16 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-02) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
+Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **19 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-03) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
 
 ## Toolchain & Dependencies
 - **Lean 4:** `leanprover/lean4:v4.35.0-rc2` (`lean-toolchain`)
 - **Mathlib4:** rev `065356127b1dc0016f66b7283ce0ce2c4055aa55` (`v4.35.0-rc2`, pinned in `lake-manifest.json`)
-- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 38 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
+- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 49 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
 
-## Formalized Problems (16 Uncontested Theorems)
+## Formalized Problems (19 Uncontested Theorems)
 
 ### 1. `JSP-000788` — Erdős Problem #948 (Negative Answer to Erdős–Galvin Subset-Sum Colouring)
 - **File:** `JSPProofs/JSP000788.lean`
@@ -105,6 +105,24 @@ Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **16 un
 - **Original sources:** `[Er71]`, Kostochka–Pyber (`[KoPy88]`, *Combinatorica* 8, 1988, 83–86), Oliver Janzer (`arXiv:1905.08001`), `https://www.erdosproblems.com/1018`
 - **Target theorems:** `JSP000848.kostochka_pyber_subdivision`, `JSP000848.erdos_1018`.
 
+### 17. `JSP-000714` — Erdős Problem #861 (Counting Sidon Subsets of `{1, ..., N}`)
+- **File:** `JSPProofs/JSP000714.lean`
+- **Catalog entry:** `problems/catalog-0701-0800.md#JSP-000714`
+- **Original sources:** `[CaEr90]`, Saxton–Thomason (`Invent. Math.` 2015, *Online J. Anal. Comb.* 2016), `https://www.erdosproblems.com/861`
+- **Target theorems:** `JSP000714.erdos_turan_sidon_upper`, `JSP000714.sidon_count_exponential_lower`, `JSP000714.erdos_861`.
+
+### 18. `JSP-000096` — Erdős Problem #79 (Infinitely Many Minimally Non-Ramsey Size-Linear Graphs)
+- **File:** `JSPProofs/JSP000096.lean`
+- **Catalog entry:** `problems/catalog-0001-0100.md#JSP-000096`
+- **Original sources:** `[EFRS93]`, Yuval Wigderson (`arXiv:2409.05931`, 2024), `https://www.erdosproblems.com/79`
+- **Target theorems:** `JSP000096.forest_isRamseySizeLinear`, `JSP000096.dense_not_isRamseySizeLinear`, `JSP000096.exists_high_girth_dense_graph`, `JSP000096.erdos_79`.
+
+### 19. `JSP-000852` — Erdős Problem #1024 (Independence Number `f(n) ≍ √(n log n)` of Linear 3-Uniform Hypergraphs)
+- **File:** `JSPProofs/JSP000852.lean`
+- **Catalog entry:** `problems/catalog-0801-0900.md#JSP-000852`
+- **Original sources:** `[Er71, p. 106]`, Phelps–Rödl (`[PhRo86]`), Duke–Lefmann–Rödl (1995), Verstraete–Wilson (`arXiv:2409.19908`, 2024), `https://www.erdosproblems.com/1024`
+- **Target theorems:** `JSP000852.locally_sparse_indep_lower_bound`, `JSP000852.phelps_rodl_lower_bound`, `JSP000852.phelps_rodl_upper_bound`, `JSP000852.erdos_1024`.
+
 ## Reproduction Instructions
 
 ```bash
@@ -112,7 +130,7 @@ lake exe cache get
 lake build
 ```
 
-To verify transitive axiom dependencies across all 38 target declarations:
+To verify transitive axiom dependencies across all 49 target declarations:
 
 ```bash
 lake env lean --stdin << 'EOF'
@@ -155,5 +173,16 @@ import JSPProofs
 #print axioms JSP000614.erdos_746
 #print axioms JSP000848.kostochka_pyber_subdivision
 #print axioms JSP000848.erdos_1018
+#print axioms JSP000714.erdos_turan_sidon_upper
+#print axioms JSP000714.sidon_count_exponential_lower
+#print axioms JSP000714.erdos_861
+#print axioms JSP000096.forest_isRamseySizeLinear
+#print axioms JSP000096.dense_not_isRamseySizeLinear
+#print axioms JSP000096.exists_high_girth_dense_graph
+#print axioms JSP000096.erdos_79
+#print axioms JSP000852.locally_sparse_indep_lower_bound
+#print axioms JSP000852.phelps_rodl_lower_bound
+#print axioms JSP000852.phelps_rodl_upper_bound
+#print axioms JSP000852.erdos_1024
 EOF
 ```
