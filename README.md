@@ -1,13 +1,13 @@
 # Clean-Room Lean 4 Formalizations for The Justin Sun Prize
 
-Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **5 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-02) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
+Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **7 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-02) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
 
 ## Toolchain & Dependencies
 - **Lean 4:** `leanprover/lean4:v4.35.0-rc2` (`lean-toolchain`)
 - **Mathlib4:** rev `065356127b1dc0016f66b7283ce0ce2c4055aa55` (`v4.35.0-rc2`, pinned in `lake-manifest.json`)
-- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 13 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
+- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 18 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
 
-## Formalized Problems (5 Uncontested Theorems)
+## Formalized Problems (7 Uncontested Theorems)
 
 ### 1. `JSP-000788` — Erdős Problem #948 (Negative Answer to Erdős–Galvin Subset-Sum Colouring)
 - **File:** `JSPProofs/JSP000788.lean`
@@ -51,6 +51,22 @@ Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **5 unc
   - `JSP000751.erdos_903_efsw85_theorem2`: For any integer `p` and any nontrivial 2-design (linear space) on `n = p² + p + 1` points with `b > n` blocks, necessarily `b ≥ n + p = p² + 2p + 1` (proved from first principles via Stanton–Kalbfleisch + Lemmas 1–4 + explicit Sherman–Morrison rank & quadratic-form argument).
   - `JSP000751.erdos_903_prime_power`: Prime-power corollary matching Erdős & Sós's original statement.
 
+### 6. `JSP-000769` — Erdős Problem #926 (Extremal Number `ex(n; H_k) ≍_k n^{3/2}` of Common-Center Complete-Graph Subdivisions)
+- **File:** `JSPProofs/JSP000769.lean`
+- **Catalog entry:** `problems/catalog-0701-0800.md#JSP-000769`
+- **Original sources:** `[Er69b]`, `[Er71, p. 103]`, Füredi (`Combinatorica 1991, 75–79`), Alon–Krivelevich–Sudakov (`Combin. Probab. Comput. 2003, 477–494`), `https://www.erdosproblems.com/926`
+- **Target theorems:**
+  - `JSP000769.erdos_926_upper_bound_explicit` & `JSP000769.erdos_926_upper_bound`: For every `k ≥ 2` and every `H_k`-free `n`-vertex graph `G`, `e(G) ≤ (k * n)^{3/2}` (matching Füredi's bound via neighborhood Turán counting and Cauchy–Schwarz).
+  - `JSP000769.erdos_926_lower_bound`: For every `k ≥ 2` and every `n ≥ 4`, there exists an `H_k`-free `n`-vertex graph with `e(G) ≥ (1 / 32) * n^{3/2}` (via the `C_4`-free finite-field polarity graph on `ZMod p × ZMod p` and Bertrand's postulate).
+
+### 7. `JSP-000851` — Erdős Problem #1021 (Extremal Number `ex(n, G_t) ≤ C_t · n^{3/2 - 1/(4t - 6)}` of the 1-Subdivision of `K_t`)
+- **File:** `JSPProofs/JSP000851.lean`
+- **Catalog entry:** `problems/catalog-0801-0900.md#JSP-000851`
+- **Original sources:** `[Er71, p. 103]`, `[Er74c, p. 79]`, Conlon–Lee (`IMRN 2021, 9122–9145`), Janzer (`Electron. J. Combin. 26(3) 2019, P3.3`, `arXiv:1809.00468`), `https://www.erdosproblems.com/1021`
+- **Target theorems:**
+  - `JSP000851.erdos_1021_janzer_bound`: For every `t ≥ 3`, there exists `C > 0` such that every `n`-vertex graph containing no 1-subdivision `G_t` of `K_t` has at most `C · n^{3/2 - 1/(4t - 6)}` edges (deterministic extremal almost-regular bipartite reduction + Turán light-edge lemma + triple-disjoint recursive selection).
+  - `JSP000851.erdos_1021_erdos_simonovits`: Direct Erdős–Simonovits conjecture statement (`∃ c > 0, ∃ C > 0, ex(n, G_k) ≤ C · n^{3/2 - c}`).
+
 ## Reproduction Instructions
 
 ```bash
@@ -58,7 +74,7 @@ lake exe cache get
 lake build
 ```
 
-To verify transitive axiom dependencies across all 13 target declarations:
+To verify transitive axiom dependencies across all 18 target declarations:
 
 ```bash
 lake env lean --stdin << 'EOF'
@@ -76,5 +92,10 @@ import JSPProofs
 #print axioms JSP001000.erdos_1195_iff_infinite
 #print axioms JSP000751.erdos_903_efsw85_theorem2
 #print axioms JSP000751.erdos_903_prime_power
+#print axioms JSP000769.erdos_926_upper_bound_explicit
+#print axioms JSP000769.erdos_926_upper_bound
+#print axioms JSP000769.erdos_926_lower_bound
+#print axioms JSP000851.erdos_1021_janzer_bound
+#print axioms JSP000851.erdos_1021_erdos_simonovits
 EOF
 ```
