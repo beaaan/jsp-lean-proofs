@@ -1,13 +1,13 @@
 # Clean-Room Lean 4 Formalizations for The Justin Sun Prize
 
-Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **19 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-03) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
+Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **22 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-03) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
 
 ## Toolchain & Dependencies
 - **Lean 4:** `leanprover/lean4:v4.35.0-rc2` (`lean-toolchain`)
 - **Mathlib4:** rev `065356127b1dc0016f66b7283ce0ce2c4055aa55` (`v4.35.0-rc2`, pinned in `lake-manifest.json`)
-- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 49 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
+- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 57 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
 
-## Formalized Problems (19 Uncontested Theorems)
+## Formalized Problems (22 Uncontested Theorems)
 
 ### 1. `JSP-000788` — Erdős Problem #948 (Negative Answer to Erdős–Galvin Subset-Sum Colouring)
 - **File:** `JSPProofs/JSP000788.lean`
@@ -123,6 +123,24 @@ Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **19 un
 - **Original sources:** `[Er71, p. 106]`, Phelps–Rödl (`[PhRo86]`), Duke–Lefmann–Rödl (1995), Verstraete–Wilson (`arXiv:2409.19908`, 2024), `https://www.erdosproblems.com/1024`
 - **Target theorems:** `JSP000852.locally_sparse_indep_lower_bound`, `JSP000852.phelps_rodl_lower_bound`, `JSP000852.phelps_rodl_upper_bound`, `JSP000852.erdos_1024`.
 
+### 20. `JSP-000644` — Erdős Problem #784 (Ruzsa's Small Sieve by Composite Numbers)
+- **File:** `JSPProofs/JSP000644.lean`
+- **Catalog entry:** `problems/catalog-0601-0700.md#JSP-000644`
+- **Original sources:** `[Ru82]` (Imre Z. Ruzsa, *J. Number Theory* 14, 1982, 260–268), `[ErRu80]`, `https://www.erdosproblems.com/784`
+- **Target theorems:** `JSP000644.mertens_second_diff`, `JSP000644.smallSieve_lt_one`, `JSP000644.smallSieve_lower_bound`, `JSP000644.smallSieve_upper_bound`, `JSP000644.erdos_784`.
+
+### 21. `JSP-000817` — Erdős Problem #984 (Zach Hunter 2025 Subpolynomial Monochromatic Arithmetic Progressions)
+- **File:** `JSPProofs/JSP000817.lean`
+- **Catalog entry:** `problems/catalog-0801-0900.md#JSP-000817`
+- **Original sources:** Zach Hunter (2025, `arXiv:2111.01099`), `https://www.erdosproblems.com/984`
+- **Target theorems:** `JSP000817.hunter_vdw_coloring`, `JSP000817.erdos_984`.
+
+### 22. `JSP-000503` — Erdős Problem #622 (Draganić–Keevash–Müyesser 2025 Cyclic Subsets in Regular Dirac Graphs)
+- **File:** `JSPProofs/JSP000503.lean`
+- **Catalog entry:** `problems/catalog-0501-0600.md#JSP-000503`
+- **Original sources:** Erdős–Faudree (1999), `[DKM25]` Draganić–Keevash–Müyesser (`arXiv:2503.01826`, 2025), `https://www.erdosproblems.com/622`
+- **Target theorems:** `JSP000503.erdos_622`.
+
 ## Reproduction Instructions
 
 ```bash
@@ -130,7 +148,7 @@ lake exe cache get
 lake build
 ```
 
-To verify transitive axiom dependencies across all 49 target declarations:
+To verify transitive axiom dependencies across all 57 target declarations:
 
 ```bash
 lake env lean --stdin << 'EOF'
@@ -184,5 +202,13 @@ import JSPProofs
 #print axioms JSP000852.phelps_rodl_lower_bound
 #print axioms JSP000852.phelps_rodl_upper_bound
 #print axioms JSP000852.erdos_1024
+#print axioms JSP000644.mertens_second_diff
+#print axioms JSP000644.smallSieve_lt_one
+#print axioms JSP000644.smallSieve_lower_bound
+#print axioms JSP000644.smallSieve_upper_bound
+#print axioms JSP000644.erdos_784
+#print axioms JSP000817.hunter_vdw_coloring
+#print axioms JSP000817.erdos_984
+#print axioms JSP000503.erdos_622
 EOF
 ```
