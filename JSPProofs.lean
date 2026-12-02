@@ -8,3 +8,6 @@ import JSPProofs.JSP000851
 import JSPProofs.JSP000857
 import JSPProofs.JSP000437
 import JSPProofs.JSP000671
+import JSPProofs.JSP000619
+import JSPProofs.JSP000767
+import JSPProofs.JSP000664

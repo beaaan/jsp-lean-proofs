@@ -1,13 +1,13 @@
 # Clean-Room Lean 4 Formalizations for The Justin Sun Prize
 
-Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **10 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-02) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
+Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **13 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-02) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
 
 ## Toolchain & Dependencies
 - **Lean 4:** `leanprover/lean4:v4.35.0-rc2` (`lean-toolchain`)
 - **Mathlib4:** rev `065356127b1dc0016f66b7283ce0ce2c4055aa55` (`v4.35.0-rc2`, pinned in `lake-manifest.json`)
-- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 25 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
+- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 31 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
 
-## Formalized Problems (10 Uncontested Theorems)
+## Formalized Problems (13 Uncontested Theorems)
 
 ### 1. `JSP-000788` — Erdős Problem #948 (Negative Answer to Erdős–Galvin Subset-Sum Colouring)
 - **File:** `JSPProofs/JSP000788.lean`
@@ -69,6 +69,24 @@ Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **10 un
 - **Original sources:** `[Er91]`, `[EFRS90]`, `[MNS17]`, Sauermann (`J. Combin. Theory Ser. B` 134, 2019, 36–75, `arXiv:1705.09979`), `https://www.erdosproblems.com/814`
 - **Target theorems:** `JSP000671.sauermann_theorem_1_3` (`k ≥ 3`), `JSP000671.erdos_814` (all `k ≥ 2`, including exact `ε_2 = 1/5` cycle-splitting proof for `k = 2`).
 
+### 11. `JSP-000619` — Erdős Problem #752 (Sudakov–Verstraëte Cycle Lengths in Sparse Graphs of Large Girth)
+- **File:** `JSPProofs/JSP000619.lean`
+- **Catalog entry:** `problems/catalog-0601-0700.md#JSP-000619`
+- **Original sources:** `[Er92b]`, `[Er93, p. 346]`, `[Er94b]`, Sudakov–Verstraëte (`Combinatorica` 28, 2008, 357–372, `arXiv:0707.2117`), `https://www.erdosproblems.com/752`
+- **Target theorems:** `JSP000619.sudakov_verstraete_theorem_2_2`, `JSP000619.erdos_752`.
+
+### 12. `JSP-000767` — Erdős Problem #924 (Folkman / Nešetřil–Rödl Clique-Ramsey Theorem)
+- **File:** `JSPProofs/JSP000767.lean`
+- **Catalog entry:** `problems/catalog-0701-0800.md#JSP-000767`
+- **Original sources:** Erdős–Hajnal (1967), Folkman (`SIAM J. Appl. Math.` 18, 1970, 19–24), Nešetřil–Rödl (`J. Combin. Theory Ser. B` 20, 1976, 243–249), `https://www.erdosproblems.com/924`
+- **Target theorems:** `JSP000767.nesetril_rodl_clique_ramsey`, `JSP000767.erdos_924`.
+
+### 13. `JSP-000664` — Erdős Problem #807 (Noga Alon's Disproof of `[KRW88]` Bipartite Decomposition of Random Graphs)
+- **File:** `JSPProofs/JSP000664.lean`
+- **Catalog entry:** `problems/catalog-0601-0700.md#JSP-000664`
+- **Original sources:** `[KRW88]`, Noga Alon (`J. Combin. Theory Ser. B` 113, 2015, 220–235), `https://www.erdosproblems.com/807`
+- **Target theorems:** `JSP000664.alon_2015_bipartition_random`, `JSP000664.erdos_807_disproof`.
+
 ## Reproduction Instructions
 
 ```bash
@@ -76,7 +94,7 @@ lake exe cache get
 lake build
 ```
 
-To verify transitive axiom dependencies across all 25 target declarations:
+To verify transitive axiom dependencies across all 31 target declarations:
 
 ```bash
 lake env lean --stdin << 'EOF'
@@ -106,5 +124,11 @@ import JSPProofs
 #print axioms JSP000437.erdos_546
 #print axioms JSP000671.sauermann_theorem_1_3
 #print axioms JSP000671.erdos_814
+#print axioms JSP000619.sudakov_verstraete_theorem_2_2
+#print axioms JSP000619.erdos_752
+#print axioms JSP000767.nesetril_rodl_clique_ramsey
+#print axioms JSP000767.erdos_924
+#print axioms JSP000664.alon_2015_bipartition_random
+#print axioms JSP000664.erdos_807_disproof
 EOF
 ```
