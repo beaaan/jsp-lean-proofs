@@ -20,3 +20,6 @@ import JSPProofs.JSP000852
 import JSPProofs.JSP000644
 import JSPProofs.JSP000817
 import JSPProofs.JSP000503
+import JSPProofs.JSP000888
+import JSPProofs.JSP000528
+import JSPProofs.JSP000176

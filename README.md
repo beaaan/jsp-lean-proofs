@@ -1,13 +1,13 @@
 # Clean-Room Lean 4 Formalizations for The Justin Sun Prize
 
-Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **22 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-03) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
+Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **25 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-03) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
 
 ## Toolchain & Dependencies
 - **Lean 4:** `leanprover/lean4:v4.35.0-rc2` (`lean-toolchain`)
 - **Mathlib4:** rev `065356127b1dc0016f66b7283ce0ce2c4055aa55` (`v4.35.0-rc2`, pinned in `lake-manifest.json`)
-- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 57 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
+- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 67 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
 
-## Formalized Problems (22 Uncontested Theorems)
+## Formalized Problems (25 Uncontested Theorems)
 
 ### 1. `JSP-000788` — Erdős Problem #948 (Negative Answer to Erdős–Galvin Subset-Sum Colouring)
 - **File:** `JSPProofs/JSP000788.lean`
@@ -141,6 +141,24 @@ Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **22 un
 - **Original sources:** Erdős–Faudree (1999), `[DKM25]` Draganić–Keevash–Müyesser (`arXiv:2503.01826`, 2025), `https://www.erdosproblems.com/622`
 - **Target theorems:** `JSP000503.erdos_622`.
 
+### 23. `JSP-000888` — Erdős Problem #1069 (Szemerédi–Trotter Incidence Theorem & `k`-Rich Lines)
+- **File:** `JSPProofs/JSP000888.lean`
+- **Catalog entry:** `problems/catalog-0801-0900.md#JSP-000888`
+- **Original sources:** `[SzTr83]` (Szemerédi–Trotter, *Combinatorica* 3, 1983, 381–392), Székely (1997), `https://www.erdosproblems.com/1069`
+- **Target theorems:** `JSP000888.szemeredi_trotter`, `JSP000888.rich_lines_bound`, `JSP000888.erdos_1069`, `JSP000888.rich_lines_lower_bound`.
+
+### 24. `JSP-000528` — Erdős Problem #652 (Mathialagan Bipartite Distinct Distances & Elekes Circle Grid)
+- **Files:** `JSPProofs/JSP000528.lean` (+ helper modules `JSP000528_{RotSys,Uncross,PolyAux,PolyX0,Poly,CircAux,Circ}.lean`)
+- **Catalog entry:** `problems/catalog-0501-0600.md#JSP-000528`
+- **Original sources:** `[Ma21]` (Surya Mathialagan, *Electron. J. Combin.* 28(4), 2021, #P4.33, `arXiv:2104.01701`), Elekes (1995), `https://www.erdosproblems.com/652`
+- **Target theorems:** `JSP000528.mathialagan_bipartite_distances`, `JSP000528.elekes_circle_grid`, `JSP000528.erdos_652`.
+
+### 25. `JSP-000176` — Erdős Problem #182 (`$100` Erdős Prize — Janzer–Sudakov Regular Subgraphs & PRS Lower Bound)
+- **Files:** `JSPProofs/JSP000176.lean` (+ helper modules `JSP000176_{AFK,Reg,JS}.lean`)
+- **Catalog entry:** `problems/catalog-0101-0200.md#JSP-000176`
+- **Original sources:** `[JaSu23]` (Janzer–Sudakov, *Forum Math. Pi* 11, 2023, e19, `arXiv:2204.12455`), `[CJMM24]`, `[AFK84]`, `[PRS95]`, `https://www.erdosproblems.com/182`
+- **Target theorems:** `JSP000176.janzer_sudakov`, `JSP000176.prs_lower_bound`, `JSP000176.erdos_182`.
+
 ## Reproduction Instructions
 
 ```bash
@@ -148,7 +166,7 @@ lake exe cache get
 lake build
 ```
 
-To verify transitive axiom dependencies across all 57 target declarations:
+To verify transitive axiom dependencies across all 67 target declarations:
 
 ```bash
 lake env lean --stdin << 'EOF'
@@ -210,5 +228,15 @@ import JSPProofs
 #print axioms JSP000817.hunter_vdw_coloring
 #print axioms JSP000817.erdos_984
 #print axioms JSP000503.erdos_622
+#print axioms JSP000888.szemeredi_trotter
+#print axioms JSP000888.rich_lines_bound
+#print axioms JSP000888.erdos_1069
+#print axioms JSP000888.rich_lines_lower_bound
+#print axioms JSP000528.mathialagan_bipartite_distances
+#print axioms JSP000528.elekes_circle_grid
+#print axioms JSP000528.erdos_652
+#print axioms JSP000176.janzer_sudakov
+#print axioms JSP000176.prs_lower_bound
+#print axioms JSP000176.erdos_182
 EOF
 ```
