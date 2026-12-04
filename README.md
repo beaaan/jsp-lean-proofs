@@ -1,13 +1,13 @@
 # Clean-Room Lean 4 Formalizations for The Justin Sun Prize
 
-Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **25 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-03) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
+Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **27 uncontested `Solved / No Lean` problems** (0 open PRs, 0 open issues as of 2026-12-05) in [TheJustinSunPrize/awards](https://github.com/TheJustinSunPrize/awards).
 
 ## Toolchain & Dependencies
 - **Lean 4:** `leanprover/lean4:v4.35.0-rc2` (`lean-toolchain`)
 - **Mathlib4:** rev `065356127b1dc0016f66b7283ce0ce2c4055aa55` (`v4.35.0-rc2`, pinned in `lake-manifest.json`)
-- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 67 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
+- **Axioms:** Strictly `[propext, Classical.choice, Quot.sound]` across all 84 target theorems (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero compiler warnings).
 
-## Formalized Problems (25 Uncontested Theorems)
+## Formalized Problems (27 Uncontested Theorems)
 
 ### 1. `JSP-000788` — Erdős Problem #948 (Negative Answer to Erdős–Galvin Subset-Sum Colouring)
 - **File:** `JSPProofs/JSP000788.lean`
@@ -159,6 +159,18 @@ Standalone, zero-`sorry`, standard-axiom Lean 4 formalizations targeting **25 un
 - **Original sources:** `[JaSu23]` (Janzer–Sudakov, *Forum Math. Pi* 11, 2023, e19, `arXiv:2204.12455`), `[CJMM24]`, `[AFK84]`, `[PRS95]`, `https://www.erdosproblems.com/182`
 - **Target theorems:** `JSP000176.janzer_sudakov`, `JSP000176.prs_lower_bound`, `JSP000176.erdos_182`.
 
+### 26. `JSP-000377` — Erdős Problem #466 (Planar Point Sets with All Distances Bounded Away from Integers)
+- **File:** `JSPProofs/JSP000377.lean`
+- **Catalog entry:** `problems/catalog-0301-0400.md#JSP-000377`
+- **Original sources:** R. L. Graham (Erdős–Graham 1980), A. Sárközy (`[Sa76]`), S. V. Konyagin (`[Ko01]`), `https://www.erdosproblems.com/466`
+- **Target theorems:** `JSP000377.validConfig_card_le`, `JSP000377.erdos_466_quantitative`, `JSP000377.erdos_466`, `JSP000377.erdos_466_real`.
+
+### 27. `JSP-000837` — Erdős Problem #1005 (Mayer–Erdős Similarly Ordered Farey Fractions Asymptotic `1/4`)
+- **Files:** `JSPProofs/JSP000837.lean` (+ helper modules `JSP000837_{Totient,Farey,Det}.lean`)
+- **Catalog entry:** `problems/catalog-0801-0900.md#JSP-000837`
+- **Original sources:** `[Ma42]`, `[Er43]`, `[vD25b]` (`arXiv:2509.00121`), `[Ci26]`, `https://www.erdosproblems.com/1005`
+- **Target theorems:** `JSP000837.S_increment_ge_two`, `JSP000837.S_increment_ge`, `JSP000837.S_ge_quarter`, `JSP000837.uniform_farey_count_lower`, `JSP000837.farey_gap`, `JSP000837.exists_enclosing_farey_gap`, `JSP000837.detLeftSet_card_ge`, `JSP000837.detRightSet_card_ge`, `JSP000837.elemCount_uniform_lower`, `JSP000837.minBadlyOrderedGap_le`, `JSP000837.maxSimilarlyOrderedGap_eq_minBadlyOrderedGap`, `JSP000837.erdos_1005`, `JSP000837.erdos_1005_index_gap`.
+
 ## Reproduction Instructions
 
 ```bash
@@ -166,7 +178,7 @@ lake exe cache get
 lake build
 ```
 
-To verify transitive axiom dependencies across all 67 target declarations:
+To verify transitive axiom dependencies across all 84 target declarations:
 
 ```bash
 lake env lean --stdin << 'EOF'
@@ -238,5 +250,22 @@ import JSPProofs
 #print axioms JSP000176.janzer_sudakov
 #print axioms JSP000176.prs_lower_bound
 #print axioms JSP000176.erdos_182
+#print axioms JSP000377.validConfig_card_le
+#print axioms JSP000377.erdos_466_quantitative
+#print axioms JSP000377.erdos_466
+#print axioms JSP000377.erdos_466_real
+#print axioms JSP000837.S_increment_ge_two
+#print axioms JSP000837.S_increment_ge
+#print axioms JSP000837.S_ge_quarter
+#print axioms JSP000837.uniform_farey_count_lower
+#print axioms JSP000837.farey_gap
+#print axioms JSP000837.exists_enclosing_farey_gap
+#print axioms JSP000837.detLeftSet_card_ge
+#print axioms JSP000837.detRightSet_card_ge
+#print axioms JSP000837.elemCount_uniform_lower
+#print axioms JSP000837.minBadlyOrderedGap_le
+#print axioms JSP000837.maxSimilarlyOrderedGap_eq_minBadlyOrderedGap
+#print axioms JSP000837.erdos_1005
+#print axioms JSP000837.erdos_1005_index_gap
 EOF
 ```
